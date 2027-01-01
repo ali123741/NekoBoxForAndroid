@@ -1,4 +1,5 @@
 name: Release Build
+# Rebuild after fixing APK signing
 on:
   push:
     branches:
