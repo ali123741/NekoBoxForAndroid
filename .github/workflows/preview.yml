@@ -57,6 +57,7 @@ jobs:
       - name: Gradle Build
         env:
           BUILD_PLUGIN: none
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
           SDK_DIR="${ANDROID_SDK_ROOT:-$ANDROID_HOME}"
           NDK_DIR="${ANDROID_NDK_HOME:-$SDK_DIR/ndk/25.0.8775105}"
