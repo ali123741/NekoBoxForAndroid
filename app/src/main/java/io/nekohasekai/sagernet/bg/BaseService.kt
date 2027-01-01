@@ -50,12 +50,12 @@ class BaseService {
             periodicResetJob?.cancel()
             if (state != State.Connected) return
             val intervalMillis = intervalSeconds.coerceIn(1L, 3600L) * 1000L
-            val durationMillis = durationMinutes.coerceIn(1L, 1440L) * 60_000L
+            val durationMillis = durationMinutes.coerceIn(1L, 525600L) * 60_000L
             periodicResetJob = periodicResetScope.launch {
                 val deadline = SystemClock.elapsedRealtime() + durationMillis
                 while (isActive && SystemClock.elapsedRealtime() + intervalMillis <= deadline) {
                     delay(intervalMillis)
-                    if (state != State.Connected) break
+                    if (SystemClock.elapsedRealtime() > deadline || state != State.Connected) break
                     Libcore.resetAllConnections(true)
                 }
             }
