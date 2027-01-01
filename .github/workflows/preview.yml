@@ -86,7 +86,7 @@ jobs:
           keytool -genkeypair -v -keystore release-test.keystore -storepass android -alias preview -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=NekoBox AutoReset, OU=Release, O=NekoBox AutoReset, L=Unknown, S=Unknown, C=US"
           find app/build/outputs/apk -name '*.apk' -print0 | while IFS= read -r -d '' APK; do
             NAME="$(basename "$APK" | sed 's/-unsigned//')"
-            "$BUILD_TOOLS/apksigner" sign --ks preview-test.keystore --ks-pass pass:android --key-pass pass:android --out "signed-apks/$NAME" "$APK"
+            "$BUILD_TOOLS/apksigner" sign --ks release-test.keystore --ks-pass pass:android --key-pass pass:android --out "signed-apks/$NAME" "$APK"
             "$BUILD_TOOLS/apksigner" verify --verbose "signed-apks/$NAME"
           done
           ls -lh signed-apks
