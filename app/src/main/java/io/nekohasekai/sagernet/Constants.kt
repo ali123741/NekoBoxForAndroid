@@ -184,4 +184,8 @@ object Action {
 
     // const val SWITCH_WAKE_LOCK = "io.nekohasekai.sagernet.SWITCH_WAKELOCK"
     const val RESET_UPSTREAM_CONNECTIONS = "moe.nb4a.RESET_UPSTREAM_CONNECTIONS"
+    const val START_PERIODIC_RESET = "io.nekohasekai.sagernet.START_PERIODIC_RESET"
+    const val STOP_PERIODIC_RESET = "io.nekohasekai.sagernet.STOP_PERIODIC_RESET"
+    const val EXTRA_RESET_INTERVAL_SECONDS = "resetIntervalSeconds"
+    const val EXTRA_RESET_DURATION_MINUTES = "resetDurationMinutes"
 }
