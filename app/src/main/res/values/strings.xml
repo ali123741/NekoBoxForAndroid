@@ -579,4 +579,13 @@
     <string name="minimize">Minimize</string>
     <string name="app_list_permission_denied">Unable to read installed apps.\nThis is usually because the system has restricted app read permissions.\nPlease grant permissions in the system settings.</string>
     <string name="open_app_settings">Open System Settings</string>
+    <string name="tools_auto_reset">Auto Reset</string>
+    <string name="periodic_reset_title">Periodic upstream reset</string>
+    <string name="periodic_reset_summary">Automatically reset upstream connections at a chosen interval while the proxy service is connected. Stops after the selected duration.</string>
+    <string name="periodic_reset_interval">Reset interval (seconds)</string>
+    <string name="periodic_reset_duration">Run duration (minutes)</string>
+    <string name="periodic_reset_invalid">Enter an interval from 1 to 3600 seconds and a duration from 1 to 525600 minutes.</string>
+    <string name="periodic_reset_connect_first">Connect NekoBox before starting periodic reset.</string>
+    <string name="periodic_reset_started">Periodic reset started.</string>
+    <string name="periodic_reset_stopped">Periodic reset stopped.</string>
 </resources>
