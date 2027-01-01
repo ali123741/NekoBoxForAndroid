@@ -17,6 +17,19 @@ class PeriodicResetFragment : NamedFragment(R.layout.layout_periodic_reset) {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         val binding = LayoutPeriodicResetBinding.bind(view)
+        binding.autoStartReset.isChecked =
+            DataStore.configurationStore.getString("periodicResetAutoStart") != "false"
+        binding.autoStartReset.setOnCheckedChangeListener { _, checked ->
+            val interval = binding.resetInterval.text.toString().toLongOrNull()
+            val duration = binding.resetDuration.text.toString().toLongOrNull()
+            if (interval != null && interval in 1L..3600L &&
+                duration != null && duration in 1L..525600L
+            ) {
+                DataStore.configurationStore.putString("periodicResetIntervalSeconds", interval.toString())
+                DataStore.configurationStore.putString("periodicResetDurationMinutes", duration.toString())
+            }
+            DataStore.configurationStore.putString("periodicResetAutoStart", checked.toString())
+        }
         binding.resetInterval.setText(
             DataStore.configurationStore.getString("periodicResetIntervalSeconds") ?: "10"
         )
