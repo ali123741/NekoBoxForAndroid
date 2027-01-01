@@ -16,6 +16,7 @@ class ToolsFragment : ToolbarFragment(R.layout.layout_tools) {
 
         val tools = mutableListOf<NamedFragment>()
         tools.add(NetworkFragment())
+        tools.add(PeriodicResetFragment())
         tools.add(BackupFragment())
 
         val binding = LayoutToolsBinding.bind(view)
