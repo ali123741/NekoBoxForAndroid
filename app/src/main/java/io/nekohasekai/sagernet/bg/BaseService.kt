@@ -402,6 +402,13 @@ class BaseService {
                     startProcesses()
                     data.changeState(State.Connected)
 
+                    if (DataStore.configurationStore.getString("periodicResetAutoStart") != "false") {
+                        data.startPeriodicReset(
+                            (DataStore.configurationStore.getString("periodicResetIntervalSeconds") ?: "10").toLongOrNull() ?: 10L,
+                            (DataStore.configurationStore.getString("periodicResetDurationMinutes") ?: "5").toLongOrNull() ?: 5L
+                        )
+                    }
+
                     lateInit()
                 } catch (_: CancellationException) { // if the job was cancelled, it is canceller's responsibility to call stopRunner
                 } catch (_: UnknownHostException) {
