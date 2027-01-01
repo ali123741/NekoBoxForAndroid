@@ -36,6 +36,13 @@
                     android:textAppearance="?attr/textAppearanceBody2"
                     android:textColor="?android:attr/textColorSecondary" />
 
+                <CheckBox
+                    android:id="@+id/autoStartReset"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:text="@string/periodic_reset_auto_start" />
+
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
