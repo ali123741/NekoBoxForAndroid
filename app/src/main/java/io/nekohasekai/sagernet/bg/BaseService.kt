@@ -42,7 +42,29 @@ class BaseService {
     interface ExpectedException
 
     class Data internal constructor(private val service: Interface) {
-        var state = State.Stopped
+        @Volatile var state = State.Stopped
+        private val periodicResetScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+        private var periodicResetJob: Job? = null
+
+        fun startPeriodicReset(intervalSeconds: Long, durationMinutes: Long) {
+            periodicResetJob?.cancel()
+            if (state != State.Connected) return
+            val intervalMillis = intervalSeconds.coerceIn(1L, 3600L) * 1000L
+            val durationMillis = durationMinutes.coerceIn(1L, 1440L) * 60_000L
+            periodicResetJob = periodicResetScope.launch {
+                val deadline = SystemClock.elapsedRealtime() + durationMillis
+                while (isActive && SystemClock.elapsedRealtime() + intervalMillis <= deadline) {
+                    delay(intervalMillis)
+                    if (state != State.Connected) break
+                    Libcore.resetAllConnections(true)
+                }
+            }
+        }
+
+        fun stopPeriodicReset() {
+            periodicResetJob?.cancel()
+            periodicResetJob = null
+        }
         var proxy: ProxyInstance? = null
         var notification: ServiceNotification? = null
 
@@ -63,6 +85,12 @@ class BaseService {
                         }
                     }
                 }
+
+                Action.START_PERIODIC_RESET -> startPeriodicReset(
+                    intent.getLongExtra(Action.EXTRA_RESET_INTERVAL_SECONDS, 10L),
+                    intent.getLongExtra(Action.EXTRA_RESET_DURATION_MINUTES, 5L)
+                )
+                Action.STOP_PERIODIC_RESET -> stopPeriodicReset()
 
                 Action.RESET_UPSTREAM_CONNECTIONS -> runOnDefaultDispatcher {
                     Libcore.resetAllConnections(true)
@@ -239,6 +267,7 @@ class BaseService {
             data.notification = null
             this as Service
 
+            data.stopPeriodicReset()
             data.changeState(State.Stopping)
 
             runOnMainDispatcher {
@@ -333,6 +362,8 @@ class BaseService {
                         addAction(PowerManager.ACTION_DEVICE_IDLE_MODE_CHANGED)
                     }
                     addAction(Action.RESET_UPSTREAM_CONNECTIONS)
+                    addAction(Action.START_PERIODIC_RESET)
+                    addAction(Action.STOP_PERIODIC_RESET)
                 }
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
                     registerReceiver(
