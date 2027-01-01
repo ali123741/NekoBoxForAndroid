@@ -1,5 +1,8 @@
 name: Preview Build
 on:
+  push:
+    branches:
+      - feature/periodic-upstream-reset
   workflow_dispatch:
     inputs:
 jobs:
