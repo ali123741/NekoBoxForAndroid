@@ -1,4 +1,4 @@
-name: Preview Build
+name: Release Build
 on:
   push:
     branches:
@@ -80,10 +80,10 @@ jobs:
           echo "ndk.dir=$NDK_DIR" >> local.properties
           export LOCAL_PROPERTIES="${{ secrets.LOCAL_PROPERTIES }}"
           ./run init action gradle
-          ./gradlew app:assemblePreviewRelease --stacktrace
+          ./gradlew app:assembleOssRelease --stacktrace
           BUILD_TOOLS="$(find "$SDK_DIR/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -n1)"
           mkdir -p signed-apks
-          keytool -genkeypair -v -keystore preview-test.keystore -storepass android -alias preview -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=NekoBox Preview, OU=Test, O=NekoBox, L=Unknown, S=Unknown, C=US"
+          keytool -genkeypair -v -keystore release-test.keystore -storepass android -alias preview -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=NekoBox AutoReset, OU=Release, O=NekoBox AutoReset, L=Unknown, S=Unknown, C=US"
           find app/build/outputs/apk -name '*.apk' -print0 | while IFS= read -r -d '' APK; do
             NAME="$(basename "$APK" | sed 's/-unsigned//')"
             "$BUILD_TOOLS/apksigner" sign --ks preview-test.keystore --ks-pass pass:android --key-pass pass:android --out "signed-apks/$NAME" "$APK"
@@ -92,5 +92,5 @@ jobs:
           ls -lh signed-apks
       - uses: actions/upload-artifact@v4
         with:
-          name: Signed-APKs
+          name: Release-APKs
           path: signed-apks/*.apk
